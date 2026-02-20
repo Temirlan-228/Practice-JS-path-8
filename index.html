@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AOS</title>
+
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f0f0f0;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 40px 0 20px 0;
+    }
+
+    
+    .intro {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 120px 40px; 
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      font-size: 2.5rem; 
+      line-height: 1.5;
+      color: #333;
+    }
+
+    
+    section {
+      height: 500px;
+      margin: 40px auto;
+      max-width: 900px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 2rem;
+      color: #333;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    .block1 { background-color: #ff9999; }
+    .block2 { background-color: #99ff99; }
+    .block3 { background-color: #9999ff; }
+    .block4 { background-color: #ffff99; }
+    .block5 { background-color: #ffcc99; }
+    .block6 { background-color: #99ccff; }
+    .block7 { background-color: #cc99ff; }
+  </style>
+</head>
+<body>
+
+  <h1>AOS </h1>
+
+  
+  <div class="intro" data-aos="fade-down">
+    Добро пожаловать на нашу демонстрацию!<br>
+    Этот текстовый блок расширен по высоте и размеру шрифта,<br>
+    чтобы анимация была более заметной при скролле.
+  </div>
+
+  
+  <section class="block1">Громким смехом не скроешь дикой боли.</section>
+  <section class="block2">Берегите в себе человека.</section>
+  <section class="block3">— И если придется упасть — упади красиво.</section>
+  <section class="block4">Чем дольше будешь ждать, тем больше дней ты потеряешь навсегда.</section>
+  <section class="block5">Живи и ошибайся. В этом жизнь.</section>
+  <section class="block6">Одна из самых серьёзных потерь — потеря времени.</section>
+  <section class="block7">Чтобы было легко потом, нужно пройти через трудности сейчас.</section>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    
+    const animations = ["fade-up", "fade-down", "fade-left", "fade-right", "zoom-in", "zoom-out", "flip-left"];
+    
+    
+    const blocks = document.querySelectorAll('section');
+    blocks.forEach((block, index) => {
+      block.setAttribute('data-aos', animations[index % animations.length]);
+    });
+
+    
+    AOS.init({
+      duration: 1000,
+      once: false
+    });
+  </script>
+
+</body>
+</html>
